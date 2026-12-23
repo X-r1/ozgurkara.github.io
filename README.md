@@ -2,6 +2,8 @@
 
 **Canlı site:** https://x-r1.github.io/ozgurkara.github.io/
 
+**Tüm web sayfalarım (ana sayfa):** https://x-r1.github.io/ozgurkara.github.io/sayfalarim/
+
 Tekirdağ Namık Kemal Üniversitesi Mimarlık Bölümü 4. sınıf öğrencisi Özgür Kara'nın kişisel portfolyosu. Projeler, 3D maketler, teknik çizimler ve özgeçmiş tek bir kesintisiz sahnede, kaydırdıkça anlatılıyor. Site Türkçe ve İngilizce.
 
 ## Sitede neler var
@@ -47,6 +49,7 @@ Sayfanın en altında ışık çemberi arazi maketinin en alt katmanına dönü�
 | `models/` | 3D modeller (`.glb` ve çift tıkla açmak için `.glb.js` kopyaları) |
 | `drawings/` | Paftalar ve PDF setleri |
 | `images/` | Renderlar |
+| `sayfalarim/` | Tüm web sayfalarıma bağlantı veren ana sayfa |
 | `cv.pdf`, `cv-en.pdf` | İndirilebilir özgeçmiş |
 
 ---

@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Özgür Kara – Web sayfalarım</title>
+<meta name="description" content="Özgür Kara'nın mimarlık portfolyosu ve hazırladığı web sayfaları.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Sofia+Sans+Condensed:wght@500;800&display=swap" rel="stylesheet">
+<style>
+  :root { color-scheme: dark; --bg:#070d18; --ink:#f7f4ee; --muted:#b9c3d2; --accent:#ff7a45; }
+  * { box-sizing: border-box; min-width: 0; }
+  body { margin:0; min-height:100vh; font: 500 19px/1.45 "Sofia Sans Condensed", "Arial Narrow", system-ui, sans-serif; background:var(--bg); color:var(--ink); overflow-x:clip; }
+
+  /* Arka plan: yavaşça süzülen renk ışıkları + çizim paftası ızgarası */
+  .sky { position:fixed; inset:0; z-index:-1; overflow:hidden; background:var(--bg); }
+  .sky i { position:absolute; width:75vmax; height:75vmax; border-radius:50%; animation: drift 26s ease-in-out infinite alternate; }
+  .sky i:nth-child(1) { left:-25vmax; top:-32vmax; background:radial-gradient(closest-side, rgba(255,98,40,.62), transparent); }
+  .sky i:nth-child(2) { right:-25vmax; top:-18vmax; background:radial-gradient(closest-side, rgba(20,120,235,.62), transparent); animation-duration:34s; animation-direction:alternate-reverse; }
+  .sky i:nth-child(3) { left:12vmax; bottom:-45vmax; background:radial-gradient(closest-side, rgba(0,175,140,.5), transparent); animation-duration:40s; }
+  .sky::after { content:""; position:absolute; inset:0;
+    background-image: linear-gradient(rgba(255,255,255,.10) 1px, transparent 1px), linear-gradient(90deg, rgba(255,255,255,.10) 1px, transparent 1px), linear-gradient(rgba(255,255,255,.045) 1px, transparent 1px), linear-gradient(90deg, rgba(255,255,255,.045) 1px, transparent 1px);
+    background-size: 140px 140px, 140px 140px, 28px 28px, 28px 28px; }
+  @keyframes drift { to { transform: translate(16vmax, 12vmax) scale(1.2); } }
+
+  header { padding: 56px 24px 24px; max-width: 1400px; margin: 0 auto; }
+  h1 { margin:0 0 .24em; font-size: clamp(60px, 10vw, 128px); line-height:.92; font-weight:800; letter-spacing:-.02em; }
+  .sub { color: var(--muted); margin: 0; font-size:22px; }
+  main { max-width: 1400px; margin: 0 auto; padding: 12px 24px 72px; }
+  .grid { display:grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 440px), 1fr)); gap: 24px; }
+  a.card { position:relative; display:block; border-radius:18px; overflow:hidden; color:#fff; text-decoration:none; box-shadow: 0 0 0 1px rgba(255,255,255,.16), 0 18px 44px rgba(0,0,0,.45); transition: box-shadow .25s; }
+  .card img { display:block; width:100%; height:auto; aspect-ratio:16/9; object-fit:cover; background:#1a2536; transition: transform .6s cubic-bezier(.2,.7,.2,1); }
+  .card::after { content:""; position:absolute; inset:0; background:linear-gradient(to top, rgba(4,8,16,.92) 0%, rgba(4,8,16,.62) 26%, transparent 62%); }
+  .title { position:absolute; z-index:1; left:24px; right:24px; bottom:20px; font-weight:800; font-size: clamp(32px, 3.4vw, 46px); line-height:1; letter-spacing:-.01em; text-wrap:balance; text-shadow:0 2px 14px rgba(0,0,0,.5); }
+  .card:first-child { grid-column: 1 / -1; }
+  .card:first-child .title { font-size: clamp(36px, 6vw, 84px); }
+  @media (min-width: 961px) { .card:first-child img { aspect-ratio: 2/1; } .card:first-child .title { left:36px; bottom:32px; } }
+  a.card:hover, a.card:focus-visible { box-shadow: 0 0 0 3px var(--accent), 0 24px 60px rgba(0,0,0,.6); outline:none; }
+  a.card:hover img, a.card:focus-visible img { transform: scale(1.06); }
+  @media (prefers-reduced-motion:reduce){ *,*::before,*::after{ animation:none!important; transition:none!important; } }
+</style>
+</head>
+<body>
+<div class="sky" aria-hidden="true"><i></i><i></i><i></i></div>
+<header>
+  <h1>Özgür Kara</h1>
+  <p class="sub">Hazırladığım web sayfaları. Bir karta basarak ilgili sayfaya gidebilirsiniz.</p>
+</header>
+<main id="main"></main>
+
+<script>
+// Yeni sayfa eklemek için listeye bir satır ekle:
+// [başlık, bağlantı, görsel adı (img/ad.jpg ve img/ad-1280.jpg), görsel açıklaması, görsel genişliği (yoksa 2560)]
+// İlk kart tam genişlikte gösterilir.
+const PAGES = [
+  ["Mimarlık portfolyom", "https://x-r1.github.io/ozgurkara.github.io/", "portfolyo", "Prime Ofis projesinin gece ışıklandırılmış sokak cephesi", 1920],
+  ["Yapı malzemeleri ve nedenleri", "https://claude.ai/artifact/4Hm736ye4rXaWKJTUhCiLb", "yalitim", "Tuğla duvar üzerinde katman katman ısı yalıtımı ve malzeme örnekleri"],
+  ["Detay arşivi", "https://x-r1.github.io/detay-arsivi/", "detay", "Mavi çizim paftası üzerinde kesiti görünen teras çatı detayı maketi"],
+  ["Çelik birleşim hesabı", "https://x-r1.github.io/celik-birlesim-hesabi/", "celik", "Çelik kolona alın levhası ve bulonlarla bağlanan kiriş"],
+  ["Konsol balkon hesaplayıcı", "https://x-r1.github.io/konsol-balkon-hesaplayici/", "balkon", "Tuğla cepheden çıkan cam korkuluklu konsol balkonlar"],
+  ["LEED puanını sen ver", "https://x-r1.github.io/leed-puan-hesaplayici/", "leed", "Çatısında güneş panelleri olan, ağaçlarla çevrili yeşil bina"],
+  ["GeoGuessr ipucu haritası", "https://x-r1.github.io/geoguessr-ipucu-haritasi/", "geo", "Kır yolunun üzerinde duran kırmızı konum işareti"]
+];
+const main = document.getElementById("main");
+const esc = s => s.replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+
+main.innerHTML = `<div class="grid">${PAGES.map(([t, u, i, a, w = 2560], n) => `<a class="card" href="${esc(u)}" target="_blank" rel="noopener"><div class="title">${esc(t)}</div><img src="img/${i}-1280.jpg" srcset="img/${i}-1280.jpg 1280w, img/${i}.jpg ${w}w" sizes="${n ? "(max-width: 960px) 100vw, 690px" : "100vw"}" width="${w}" height="${w * 9 / 16}" alt="${esc(a)}"></a>`).join("")}</div>`;
+</script>
+</body>
+</html>
