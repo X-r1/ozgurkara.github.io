@@ -6,6 +6,14 @@
 
 Tekirdağ Namık Kemal Üniversitesi Mimarlık Bölümü 4. sınıf öğrencisi Özgür Kara'nın kişisel portfolyosu. Projeler, 3D maketler, teknik çizimler ve özgeçmiş tek bir kesintisiz sahnede, kaydırdıkça anlatılıyor. Site Türkçe ve İngilizce.
 
+## Diğer sayfalarım
+
+- [Detay arşivi](https://x-r1.github.io/detay-arsivi/): mimari detay kütüphanesi
+- [Çelik birleşim hesabı](https://x-r1.github.io/celik-birlesim-hesabi/): EN 1993 ve AISC 360 birleşim hesaplayıcı
+- [Konsol balkon hesaplayıcı](https://x-r1.github.io/konsol-balkon-hesaplayici/): konsol balkon ön hesap aracı
+- [GeoGuessr ipucu haritası](https://x-r1.github.io/geoguessr-ipucu-haritasi/): ipucu eşleştirme haritası
+- [LEED puan hesaplayıcı](https://x-r1.github.io/leed-puan-hesaplayici/): LEED v4.1 BD+C puan hesabı
+
 ## Sitede neler var
 
 **Giriş: parçalardan mekân kurmak**
